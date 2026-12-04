@@ -235,85 +235,12 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <script src="../mateo/supabase-client.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/dist/umd/i18next.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/dist/umd/i18next.min.js"></script>
+<script src="i18n.js"></script>
 
-    <script>
-        const resources = {
-            en: {
-                translation: {
-                progressStep: "Step 3 of 5",
-                    title: "Preferred Roles",
-                    question: "Which roles would you like to have in your group project?",
-                    instruction: "Select up to 3 roles:",
-                    research: "Research",
-                    design: "Design",
-                    development: "Development",
-                    testing: "Testing",
-                    documentation: "Documentation",
-                    other: "Other",
-                    back: "Back",
-                    next: "Next",
-                    language: "Language",
-                    requiredError: "Please select at least one role.",
-                    limitError: "You can select a maximum of 3 roles.",
-                    loadError: "Previous roles could not be loaded.",
-                    saveError: "Could not save roles. Please try again.",
-                    teamError: "Please open this page from your team.",
-                    loginError: "Please sign in through the team setup first.",
-                    loading: "Loading your roles...",
-                    saving: "Saving your roles..."
-                }
-            },
-            hr: {
-                translation: {
-                progressStep: "Korak 3 od 5",
-                    title: "Željene uloge",
-                    question: "Koje biste uloge željeli imati u grupnom projektu?",
-                    instruction: "Odaberite najviše 3 uloge:",
-                    research: "Istraživanje",
-                    design: "Dizajn",
-                    development: "Razvoj",
-                    testing: "Testiranje",
-                    documentation: "Dokumentacija",
-                    other: "Ostalo",
-                    back: "Natrag",
-                    next: "Dalje",
-                    language: "Jezik",
-                    requiredError: "Odaberite barem jednu ulogu.",
-                    limitError: "Možete odabrati najviše 3 uloge.",
-                    loadError: "Prethodne uloge nije moguće učitati.",
-                    saveError: "Uloge nije moguće spremiti. Pokušajte ponovno.",
-                    teamError: "Otvorite ovu stranicu iz svojeg tima.",
-                    loginError: "Najprije se prijavite putem postavljanja tima.",
-                    loading: "Učitavanje vaših uloga...",
-                    saving: "Spremanje vaših uloga..."
-                }
-            },
-            sq: {
-                translation: {
-                progressStep: "Hapi 3 nga 5",
-                    title: "Rolet e preferuara",
-                    question: "Cilat role dëshironi të keni në projektin në grup?",
-                    instruction: "Zgjidhni deri në 3 role:",
-                    research: "Hulumtim",
-                    design: "Dizajn",
-                    development: "Zhvillim",
-                    testing: "Testim",
-                    documentation: "Dokumentim",
-                    other: "Tjetër",
-                    back: "Kthehu",
-                    next: "Vazhdo",
-                    language: "Gjuha",
-                    requiredError: "Ju lutemi zgjidhni të paktën një rol.",
-                    limitError: "Mund të zgjidhni maksimumi 3 role.",
-                    loadError: "Rolet e mëparshme nuk mund të ngarkohen.",
-                    saveError: "Rolet nuk u ruajtën. Provoni përsëri.",
-                    teamError: "Hapeni këtë faqe nga ekipi juaj.",
-                    loginError: "Ju lutemi hyni fillimisht përmes ekipit.",
-                    loading: "Duke ngarkuar rolet tuaja...",
-                    saving: "Duke ruajtur rolet tuaja..."
-                }
-            }
-        };
+<script type="module">
+    const resources = await loadPageTranslations("roles");
+
 
         const form = document.getElementById("rolesForm");
         const message = document.getElementById("message");
