@@ -281,81 +281,11 @@
     <script src="../mateo/supabase-client.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/dist/umd/i18next.min.js"></script>
 
-    <script>
-        const resources = {
-            en: {
-                translation: {
-                progressStep: "Step 4 of 5",
-                    title: "Deadline Expectations",
-                    question: "How do you prefer to work with deadlines in your group project?",
-                    instruction: "Choose your preferred deadline style:",
-                    strict: "Strict deadlines",
-                    strictDescription: "I prefer to finish tasks on time and follow fixed deadlines.",
-                    some: "Some flexibility",
-                    someDescription: "I prefer deadlines but can adjust them when needed.",
-                    flexible: "Flexible",
-                    flexibleDescription: "I prefer a flexible schedule with adjustable deadlines.",
-                    back: "Back",
-                    next: "Next",
-                    language: "Language",
-                    requiredError: "Please select your preferred deadline style.",
-                    loadError: "Previous deadline preferences could not be loaded.",
-                    saveError: "Could not save your deadline preference. Please try again.",
-                    teamError: "Please open this page from your team.",
-                    loginError: "Please sign in through the team setup first.",
-                    loading: "Loading your deadline preference...",
-                    saving: "Saving your deadline preference..."
-                }
-            },
-            hr: {
-                translation: {
-                progressStep: "Korak 4 od 5",
-                    title: "Očekivanja vezana uz rokove",
-                    question: "Kako najradije radite s rokovima u grupnom projektu?",
-                    instruction: "Odaberite način rada s rokovima:",
-                    strict: "Strogi rokovi",
-                    strictDescription: "Volim završavati zadatke na vrijeme i pridržavati se fiksnih rokova.",
-                    some: "Određena fleksibilnost",
-                    someDescription: "Volim imati rokove, ali ih mogu prilagoditi kada je potrebno.",
-                    flexible: "Fleksibilni rokovi",
-                    flexibleDescription: "Više mi odgovara fleksibilan raspored s prilagodljivim rokovima.",
-                    back: "Natrag",
-                    next: "Dalje",
-                    language: "Jezik",
-                    requiredError: "Odaberite način rada s rokovima.",
-                    loadError: "Prethodne postavke rokova nije moguće učitati.",
-                    saveError: "Postavku rokova nije moguće spremiti. Pokušajte ponovno.",
-                    teamError: "Otvorite ovu stranicu iz svojeg tima.",
-                    loginError: "Najprije se prijavite putem postavljanja tima.",
-                    loading: "Učitavanje postavki rokova...",
-                    saving: "Spremanje postavki rokova..."
-                }
-            },
-            sq: {
-                translation: {
-                progressStep: "Hapi 4 nga 5",
-                    title: "Pritshmëritë për afatet",
-                    question: "Si preferoni të punoni me afatet në projektin tuaj në grup?",
-                    instruction: "Zgjidhni mënyrën tuaj të preferuar të punës me afate:",
-                    strict: "Afate të rrepta",
-                    strictDescription: "Preferoj t'i përfundoj detyrat në kohë dhe t'i respektoj afatet e caktuara.",
-                    some: "Pak fleksibilitet",
-                    someDescription: "Preferoj të kem afate, por mund t'i ndryshoj kur është e nevojshme.",
-                    flexible: "Afate fleksibile",
-                    flexibleDescription: "Preferoj një orar fleksibil me afate që mund të ndryshohen.",
-                    back: "Kthehu",
-                    next: "Vazhdo",
-                    language: "Gjuha",
-                    requiredError: "Ju lutemi zgjidhni mënyrën e preferuar të punës me afate.",
-                    loadError: "Preferencat e mëparshme për afatet nuk mund të ngarkohen.",
-                    saveError: "Preferenca për afatet nuk u ruajt. Provoni përsëri.",
-                    teamError: "Hapeni këtë faqe nga ekipi juaj.",
-                    loginError: "Ju lutemi hyni fillimisht përmes ekipit.",
-                    loading: "Duke ngarkuar preferencën për afatet...",
-                    saving: "Duke ruajtur preferencën për afatet..."
-                }
-            }
-        };
+   <script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/dist/umd/i18next.min.js"></script>
+<script src="i18n.js"></script>
+
+<script type="module">
+    const resources = await loadPageTranslations("deadlines");
 
         const form = document.getElementById("deadlinesForm");
         const message = document.getElementById("message");
