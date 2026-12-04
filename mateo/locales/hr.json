@@ -81,6 +81,7 @@
     "invite":{
         "pageTitle":"Pozivanje članova | Ugovor za grupni projekt",
         "heading":"Pozovite članove",
+        "backButton":"Natrag na moje timove",
         "description":"Dodajte adrese e-pošte svojih kolega.",
         "email":"Adresa e-pošte",
         "addButton":"Dodaj člana",

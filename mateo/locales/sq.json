@@ -81,6 +81,7 @@
     "invite":{
         "pageTitle":"Ftoni anëtarë | Kontrata e projektit në grup",
         "heading":"Ftoni anëtarë",
+        "backButton":"Kthehu te ekipet e mia",
         "description":"Shtoni adresat e emailit të anëtarëve të ekipit.",
         "email":"Adresa e emailit",
         "addButton":"Shto anëtar",

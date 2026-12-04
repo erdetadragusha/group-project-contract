@@ -81,6 +81,7 @@
     "invite":{
         "pageTitle":"Invite members | Group Project Contract",
         "heading":"Invite members",
+        "backButton":"Back to my teams",
         "description":"Add your teammates' email addresses.",
         "email":"Email address",
         "addButton":"Add member",
