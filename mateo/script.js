@@ -370,6 +370,15 @@ function setupTranslatedPages(){
     }
 }
 
+async function copyInvitationLink(link,feedback){
+    try{
+        await navigator.clipboard.writeText(link.href);
+        showMessage(feedback,"invite.messages.linkCopied");
+    }catch(error){
+        showMessage(feedback,"invite.errors.copyLink");
+    }
+}
+
 function setupInvitations(){
     const teamId=pageParams.get("teamId");
     const emails=[];
@@ -460,6 +469,8 @@ function setupInvitations(){
             const item=document.createElement("li");
             const text=document.createElement("span");
 
+            item.className="saved-invitation";
+
             showMessage(text,"invite.statusRow",{
                 email:invitation.invited_email,
                 status:i18next.t(invitationStatusKey(invitation.status))
@@ -469,10 +480,30 @@ function setupInvitations(){
 
             if(invitation.status==="pending"){
                 const link=document.createElement("a");
+                const actions=document.createElement("div");
+                const copyButton=document.createElement("button");
+                const copyFeedback=document.createElement("span");
 
                 link.href="join-team.html?invitationId="+encodeURIComponent(invitation.id);
                 showMessage(link,"invite.openLink");
-                item.append(link);
+
+                actions.className="invitation-actions";
+                copyButton.type="button";
+                copyButton.className="button button-secondary";
+                copyButton.disabled=busy;
+                showMessage(copyButton,"invite.copyLink");
+                showAria(copyButton,"invite.copyLabel",{email:invitation.invited_email});
+
+                copyFeedback.className="invitation-copy-status";
+                copyFeedback.setAttribute("role","status");
+                copyFeedback.setAttribute("aria-live","polite");
+
+                copyButton.addEventListener("click",function(){
+                    copyInvitationLink(link,copyFeedback);
+                });
+
+                actions.append(link,copyButton);
+                item.append(actions,copyFeedback);
             }
 
             savedList.append(item);

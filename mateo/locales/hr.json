@@ -89,6 +89,8 @@
         "removeButton":"Ukloni",
         "removeLabel":"Ukloni {{email}}",
         "openLink":"Otvori pozivnicu",
+        "copyLink":"Kopiraj poveznicu pozivnice",
+        "copyLabel":"Kopiraj poveznicu pozivnice za {{email}}",
         "membersLink":"Prikaži članove tima",
         "navigation":"Navigacija tima",
         "statusRow":"{{email}} — {{status}}",
@@ -102,6 +104,7 @@
         "messages":{
             "loading":"Učitavanje tima...",
             "saving":"Spremanje pozivnica...",
+            "linkCopied":"Poveznica je kopirana!",
             "ready":"Dodajte adrese e-pošte, spremite pozivnice i podijelite njihove poveznice. E-poruke ne šalju se automatski.",
             "saved":"Pozivnice su spremljene. Kopirajte poveznice za kolege. E-poruke nisu poslane.",
             "added":"{{email}} dodano na nespremljeni popis pozivnica.",
@@ -109,6 +112,7 @@
         },
         "errors":{
             "missingTeam":"Otvorite ovu stranicu nakon spremanja tima i projekta.",
+            "copyLink":"Poveznicu nije moguće kopirati. Kopirajte je ručno putem opcije Otvori pozivnicu.",
             "loginRequired":"Prijavite se prije upravljanja pozivnicama.",
             "notOwner":"Tim nije moguće učitati ili niste njegov vlasnik.",
             "load":"Pozivnice nije moguće učitati. Provjerite vezu i ponovno učitajte stranicu.",

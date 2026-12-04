@@ -154,6 +154,25 @@ p{
     min-width:0;
 }
 
+.invite-list .saved-invitation{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:8px;
+}
+
+.invitation-actions{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    max-width:100%;
+}
+
+.invitation-copy-status{
+    color:var(--app-text);
+    font-weight:bold;
+}
+
 .invite-list button{
     min-height:44px;
     padding:8px 12px;

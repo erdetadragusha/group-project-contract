@@ -89,6 +89,8 @@
         "removeButton":"Hiq",
         "removeLabel":"Hiq {{email}}",
         "openLink":"Hap ftesën",
+        "copyLink":"Kopjo lidhjen e ftesës",
+        "copyLabel":"Kopjo lidhjen e ftesës për {{email}}",
         "membersLink":"Shiko anëtarët e ekipit",
         "navigation":"Navigimi i ekipit",
         "statusRow":"{{email}} — {{status}}",
@@ -102,6 +104,7 @@
         "messages":{
             "loading":"Duke ngarkuar ekipin...",
             "saving":"Duke ruajtur ftesat...",
+            "linkCopied":"Lidhja u kopjua!",
             "ready":"Shtoni adresat e emailit, ruani ftesat dhe ndani lidhjet e tyre. Emailet nuk dërgohen automatikisht.",
             "saved":"Ftesat u ruajtën. Kopjoni lidhjet për anëtarët e ekipit. Asnjë email nuk është dërguar.",
             "added":"{{email}} u shtua në listën e paruajtur të ftesave.",
@@ -109,6 +112,7 @@
         },
         "errors":{
             "missingTeam":"Hapeni këtë faqe pasi të ruani ekipin dhe projektin.",
+            "copyLink":"Lidhja nuk mund të kopjohej. Kopjojeni manualisht nga Hap ftesën.",
             "loginRequired":"Hyni përpara se të menaxhoni ftesat.",
             "notOwner":"Ekipi nuk mund të ngarkohej ose nuk jeni pronari i tij.",
             "load":"Ftesat nuk mund të ngarkoheshin. Kontrolloni lidhjen dhe ringarkoni faqen.",
