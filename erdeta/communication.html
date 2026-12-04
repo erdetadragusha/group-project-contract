@@ -145,6 +145,15 @@
                     <input
                         type="checkbox"
                         name="communication"
+                        value="WhatsApp"
+                    >
+                    WhatsApp
+                </label>
+
+                <label class="option">
+                    <input
+                        type="checkbox"
+                        name="communication"
                         value="Zoom / Meet"
                     >
                     Zoom / Meet
@@ -323,6 +332,7 @@ window.location.href =
                 email: "Email",
                 chat: "In-app Chat",
                 discord: "Discord",
+                whatsapp: "WhatsApp",
                 zoom: "Zoom / Meet",
                 other: "Other",
                 next: "Next",
@@ -340,6 +350,7 @@ window.location.href =
                 email: "E-pošta",
                 chat: "Razgovor u aplikaciji",
                 discord: "Discord",
+                whatsapp: "WhatsApp",
                 zoom: "Zoom / Meet",
                 other: "Ostalo",
                 next: "Dalje",
@@ -357,6 +368,7 @@ window.location.href =
                 email: "Email",
                 chat: "Bisedë në aplikacion",
                 discord: "Discord",
+                whatsapp: "WhatsApp",
                 zoom: "Zoom / Meet",
                 other: "Tjetër",
                 next: "Vazhdo",
@@ -410,7 +422,7 @@ window.location.href =
     languageBox.appendChild(languageSelector);
     main.insertBefore(languageBox, heading);
 
-    const choiceKeys = ["email", "chat", "discord", "zoom", "other"];
+    const choiceKeys = ["email", "chat", "discord", "whatsapp", "zoom", "other"];
 
     const errorKeys = {
         "Please select at least one communication option.": "selectError",
