@@ -15,6 +15,8 @@
         "fullName":"Ime i prezime",
         "email":"E-pošta",
         "password":"Lozinka",
+        "showPassword":"Prikaži lozinku",
+        "hidePassword":"Sakrij lozinku",
         "passwordHelp":"Upotrijebite najmanje 8 znakova.",
         "signup":{
             "pageTitle":"Registracija | Ugovor za grupni projekt",

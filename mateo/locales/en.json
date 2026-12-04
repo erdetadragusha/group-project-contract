@@ -15,6 +15,8 @@
         "fullName":"Full name",
         "email":"Email",
         "password":"Password",
+        "showPassword":"Show password",
+        "hidePassword":"Hide password",
         "passwordHelp":"Use at least 8 characters.",
         "signup":{
             "pageTitle":"Sign up | Group Project Contract",

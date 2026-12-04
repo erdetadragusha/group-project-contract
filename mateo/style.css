@@ -102,6 +102,44 @@ p{
     outline-offset:2px;
 }
 
+.password-field{
+    position:relative;
+}
+
+.password-field input{
+    padding-right:58px;
+}
+
+.password-toggle{
+    position:absolute;
+    top:50%;
+    right:2px;
+    transform:translateY(-50%);
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    padding:10px;
+    border:0;
+    border-radius:var(--app-radius);
+    background:transparent;
+    color:var(--app-primary);
+    cursor:pointer;
+}
+
+.password-toggle:hover{
+    background:#eef3ff;
+}
+
+.password-toggle:disabled{
+    cursor:not-allowed;
+}
+
+.password-toggle svg{
+    width:24px;
+    height:24px;
+}
+
 .account-form small{
     line-height:1.5;
 }
