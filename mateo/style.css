@@ -1,3 +1,4 @@
+@import url("../shared.css");
 *{
     box-sizing:border-box;
 }
@@ -222,4 +223,72 @@ button.button{
 .language-control select:focus-visible{
     outline:3px solid #005fcc;
     outline-offset:3px;
+}
+/* H03 - Shared application design */
+
+body {
+    background: var(--app-background);
+    color: var(--app-text);
+    font-family: var(--app-font);
+    padding: 20px;
+}
+
+.welcome {
+    background: var(--app-surface);
+    border-radius: var(--app-card-radius);
+    box-shadow: var(--app-shadow);
+    margin: 20px auto;
+    min-height: auto;
+    padding: 30px;
+    max-width: 500px;
+}
+
+h1 {
+    color: var(--app-heading);
+    font-size: 25px;
+}
+
+.button {
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+    border-radius: var(--app-radius);
+    color: white;
+}
+
+.button-secondary {
+    background: white;
+    color: var(--app-primary);
+}
+
+.button:hover {
+    background: var(--app-heading);
+    border-color: var(--app-heading);
+    color: white;
+}
+
+.button-secondary:hover {
+    background: #eef3ff;
+    color: var(--app-primary);
+}
+
+.back-link {
+    color: var(--app-primary);
+}
+
+.status-card {
+    border-radius: var(--app-radius);
+    border-color: var(--app-border);
+}
+
+.account-form input,
+.account-form textarea,
+.language-control select {
+    border-radius: var(--app-radius);
+}
+
+@media (max-width: 450px) {
+    .welcome {
+        padding: 20px;
+        margin: 10px auto;
+    }
 }
