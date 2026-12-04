@@ -1,0 +1,37 @@
+:root {
+    --app-primary: #3458a4;
+    --app-heading: #263b63;
+    --app-background: #f4f6fb;
+    --app-surface: #ffffff;
+    --app-text: #222222;
+    --app-muted: #555555;
+    --app-border: #cccccc;
+    --app-radius: 10px;
+    --app-card-radius: 15px;
+    --app-font: Arial, sans-serif;
+    --app-focus: #e09b24;
+    --app-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: var(--app-font);
+    background-color: var(--app-background);
+    color: var(--app-text);
+}
+
+h1, h2, h3 {
+    color: var(--app-heading);
+}
+
+a {
+    color: var(--app-primary);
+}
+
+button, input, select, textarea {
+    font-family: var(--app-font);
+}
+
+:focus-visible {
+    outline: 3px solid var(--app-focus);
+    outline-offset: 3px;
+}
