@@ -98,7 +98,7 @@ function setupFormValidation(form){
                 input.setCustomValidity(
                     i18next.t("auth.errors.invalidEmail")
                 );
-            }else if(input.type==="password" && input.validity.tooShort){
+            }else if(input.name==="password" && input.validity.tooShort){
                 input.setCustomValidity(
                     i18next.t("auth.errors.shortPassword")
                 );
@@ -115,6 +115,28 @@ function setupFormValidation(form){
     });
 }
 
+function setupPasswordVisibility(form){
+    const password=form.querySelector("#password");
+    const toggle=form.querySelector(".password-toggle");
+    const slash=toggle.querySelector(".password-toggle-slash");
+
+    toggle.disabled=false;
+
+    function setVisibility(visible){
+        password.type=visible ? "text" : "password";
+        slash.toggleAttribute("hidden",!visible);
+        showAria(toggle,visible ? "auth.hidePassword" : "auth.showPassword");
+    }
+
+    toggle.addEventListener("click",function(){
+        setVisibility(password.type==="password");
+    });
+
+    form.addEventListener("submit",function(){
+        setVisibility(false);
+    });
+}
+
 let translatedPagesReady=false;
 
 function setupTranslatedPages(){
@@ -126,6 +148,7 @@ function setupTranslatedPages(){
 
     if(signupForm){
         setupFormValidation(signupForm);
+        setupPasswordVisibility(signupForm);
 
         const button=signupForm.querySelector('button[type="submit"]');
         button.disabled=false;
@@ -195,6 +218,7 @@ function setupTranslatedPages(){
 
     if(loginForm){
         setupFormValidation(loginForm);
+        setupPasswordVisibility(loginForm);
 
         const button=loginForm.querySelector('button[type="submit"]');
         button.disabled=false;
