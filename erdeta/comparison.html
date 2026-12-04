@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,6 +26,25 @@
             border-radius: 15px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
+
+        .proposal-navigation {
+            display: block;
+            margin: 16px 0;
+            padding: 14px;
+            border: 1px solid #3458a4;
+            border-radius: 10px;
+            color: #3458a4;
+            background: white;
+            text-align: center;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .proposal-navigation:hover {
+            background: #eef3ff;
+        }
+
+        [hidden] { display: none !important; }
 
         .back {
             color: #3458a4;
@@ -229,6 +247,9 @@
             Compare your answers with real members of your team.
         </p>
 
+        <a id="teamProposalsLink" class="proposal-navigation"
+           data-i18n="reviewTeamProposals" hidden>Review Team Proposals</a>
+
         <div class="teammate-box">
             <label for="teammateSelector" data-i18n="chooseTeammate">
                 Choose a teammate:
@@ -266,6 +287,7 @@
                     title: "Preference Comparison",
                     description: "Compare your answers with real members of your team.",
                     language: "Language",
+                    reviewTeamProposals: "Review Team Proposals",
                     back: "Back",
                     next: "View Disagreements",
                     refresh: "Refresh Preferences",
@@ -338,6 +360,7 @@
                     title: "Usporedba preferencija",
                     description: "Usporedite svoje odgovore sa stvarnim članovima tima.",
                     language: "Jezik",
+                    reviewTeamProposals: "Pregledaj prijedloge tima",
                     back: "Natrag",
                     next: "Pregled neslaganja",
                     refresh: "Osvježi preferencije",
@@ -410,6 +433,7 @@
                     title: "Krahasimi i preferencave",
                     description: "Krahasoni përgjigjet tuaja me anëtarët e vërtetë të ekipit.",
                     language: "Gjuha",
+                    reviewTeamProposals: "Shqyrto propozimet e ekipit",
                     back: "Kthehu",
                     next: "Shiko mospajtimet",
                     refresh: "Rifresko preferencat",
@@ -492,6 +516,9 @@
         const refreshButton = document.getElementById("refreshButton");
 
         if (teamId) {
+            const teamProposalsLink = document.getElementById("teamProposalsLink");
+            teamProposalsLink.href = "review.html?teamId=" + encodeURIComponent(teamId);
+            teamProposalsLink.hidden = false;
             backLink.href =
                 "quality.html?teamId=" + encodeURIComponent(teamId);
         }

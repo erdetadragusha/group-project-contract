@@ -129,6 +129,26 @@
                 height: 16px;
             }
         }
+            .preference-progress {
+            margin: 20px 0 24px;
+            color: #263b63;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        .preference-progress-track {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+            margin-top: 8px;
+        }
+        .preference-progress-track span {
+            height: 8px;
+            border-radius: 5px;
+            background: #e4e9f2;
+        }
+        .preference-progress-track span.filled {
+            background: #3458a4;
+        }
     </style>
 </head>
 
@@ -139,6 +159,11 @@
         <a href="communication.html" class="back">
             ← Back
         </a>
+
+        <div class="preference-progress">
+            <div id="preferenceStepLabel">Step 2 of 5</div>
+            <div class="preference-progress-track" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span></span><span></span><span></span></div>
+        </div>
 
         <h1>Weekly Availability</h1>
 
@@ -372,6 +397,7 @@ window.location.href =
     const resources = {
         en: {
             translation: {
+                progressStep: "Step 2 of 5",
                 title: "Weekly Availability",
                 question: "When are you usually available to work on your group project?",
                 instruction: "Select your available times",
@@ -390,6 +416,7 @@ window.location.href =
         },
         hr: {
             translation: {
+                progressStep: "Korak 2 od 5",
                 title: "Tjedna dostupnost",
                 question: "Kada ste obično dostupni za rad na grupnom projektu?",
                 instruction: "Odaberite termine kada ste dostupni",
@@ -408,6 +435,7 @@ window.location.href =
         },
         sq: {
             translation: {
+                progressStep: "Hapi 2 nga 5",
                 title: "Disponueshmëria javore",
                 question: "Kur jeni zakonisht të lirë për të punuar në projektin në grup?",
                 instruction: "Zgjidhni oraret kur jeni të lirë",
@@ -466,7 +494,7 @@ window.location.href =
 
     languageBox.appendChild(languageLabel);
     languageBox.appendChild(selector);
-    main.insertBefore(languageBox, heading);
+    main.insertBefore(languageBox, main.querySelector(".preference-progress"));
 
     const errorKeys = {
         "Please select a time or choose a flexible schedule.": "selectError",
@@ -484,6 +512,7 @@ window.location.href =
         document.title = i18next.t("title");
 
         heading.textContent = i18next.t("title");
+        document.getElementById("preferenceStepLabel").textContent = i18next.t("progressStep");
         question.textContent = i18next.t("question");
         instruction.textContent = i18next.t("instruction");
         backLink.textContent = "← " + i18next.t("back");

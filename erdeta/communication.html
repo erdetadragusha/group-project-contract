@@ -101,12 +101,37 @@
         #teamRecovery { display: block; margin-top: 15px; padding: 14px; background: #3458a4; color: white; border-radius: 10px; text-align: center; text-decoration: none; font-weight: bold; }
         #teamRecovery[hidden] { display: none; }
         #teamRecovery:focus-visible { outline: 3px solid #e09b24; outline-offset: 3px; }
+            .preference-progress {
+            margin: 20px 0 24px;
+            color: #263b63;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        .preference-progress-track {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+            margin-top: 8px;
+        }
+        .preference-progress-track span {
+            height: 8px;
+            border-radius: 5px;
+            background: #e4e9f2;
+        }
+        .preference-progress-track span.filled {
+            background: #3458a4;
+        }
     </style>
 </head>
 
 <body>
 
     <main class="container">
+
+        <div class="preference-progress">
+            <div id="preferenceStepLabel">Step 1 of 5</div>
+            <div class="preference-progress-track" aria-hidden="true"><span class="filled"></span><span></span><span></span><span></span><span></span></div>
+        </div>
 
         <h1>Communication Preferences</h1>
 
@@ -142,6 +167,15 @@
                         value="Discord"
                     >
                     Discord
+                </label>
+
+                <label class="option">
+                    <input
+                        type="checkbox"
+                        name="communication"
+                        value="WhatsApp"
+                    >
+                    WhatsApp
                 </label>
 
                 <label class="option">
@@ -323,12 +357,14 @@ window.location.href =
     const resources = {
         en: {
             translation: {
+                progressStep: "Step 1 of 5",
                 title: "Communication Preferences",
                 question: "How do you prefer to communicate with your team?",
                 instruction: "Select your preferred options:",
                 email: "Email",
                 chat: "In-app Chat",
                 discord: "Discord",
+                whatsapp: "WhatsApp",
                 zoom: "Zoom / Meet",
                 other: "Other",
                 next: "Next",
@@ -342,12 +378,14 @@ window.location.href =
         },
         hr: {
             translation: {
+                progressStep: "Korak 1 od 5",
                 title: "Komunikacijske postavke",
                 question: "Kako najradije komunicirate sa svojim timom?",
                 instruction: "Odaberite željene mogućnosti:",
                 email: "E-pošta",
                 chat: "Razgovor u aplikaciji",
                 discord: "Discord",
+                whatsapp: "WhatsApp",
                 zoom: "Zoom / Meet",
                 other: "Ostalo",
                 next: "Dalje",
@@ -361,12 +399,14 @@ window.location.href =
         },
         sq: {
             translation: {
+                progressStep: "Hapi 1 nga 5",
                 title: "Preferencat e komunikimit",
                 question: "Si preferoni të komunikoni me ekipin tuaj?",
                 instruction: "Zgjidhni mënyrat që preferoni:",
                 email: "Email",
                 chat: "Bisedë në aplikacion",
                 discord: "Discord",
+                whatsapp: "WhatsApp",
                 zoom: "Zoom / Meet",
                 other: "Tjetër",
                 next: "Vazhdo",
@@ -420,9 +460,9 @@ window.location.href =
 
     languageBox.appendChild(languageLabel);
     languageBox.appendChild(languageSelector);
-    main.insertBefore(languageBox, heading);
+    main.insertBefore(languageBox, main.querySelector(".preference-progress"));
 
-    const choiceKeys = ["email", "chat", "discord", "zoom", "other"];
+    const choiceKeys = ["email", "chat", "discord", "whatsapp", "zoom", "other"];
 
     const errorKeys = {
         "No team selected. Please select a team before continuing.": "teamError",
@@ -438,6 +478,7 @@ window.location.href =
         document.title = i18next.t("title");
 
         heading.textContent = i18next.t("title");
+        document.getElementById("preferenceStepLabel").textContent = i18next.t("progressStep");
         question.textContent = i18next.t("question");
         legend.textContent = i18next.t("instruction");
         nextButton.textContent = i18next.t("next");

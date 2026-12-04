@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -172,6 +171,16 @@
             color: white;
         }
 
+        .confirmation-link {
+            display: block;
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
         .change-button {
             background: white;
             color: #3458a4;
@@ -318,6 +327,9 @@
                 </button>
             </div>
 
+            <a id="confirmationLink" class="approve-button confirmation-link"
+               data-i18n="viewConfirmation" hidden>View Agreement Confirmation</a>
+
             <div class="buttons" id="reviewButtons" hidden>
 
                 <button type="button" class="approve-button"
@@ -377,6 +389,8 @@
                     awaiting: "Your proposal is waiting for your teammate's response. Share the link below.",
                     reviewPrompt: "You are the assigned reviewer. Please choose a decision.",
                     completed: "This proposal has already been reviewed.",
+                    approvedNotice: "This proposal is approved. Open the agreement confirmation to view the decision.",
+                    viewConfirmation: "View Agreement Confirmation",
                     saved: "Your decision has been saved.",
                     saveError: "Could not save your decision. Please try again.",
                     copied: "Review link copied!",
@@ -446,6 +460,8 @@
                     awaiting: "Vaš prijedlog čeka odgovor člana tima. Podijelite poveznicu ispod.",
                     reviewPrompt: "Vi ste odabrani za pregled. Odaberite odluku.",
                     completed: "Ovaj je prijedlog već pregledan.",
+                    approvedNotice: "Prijedlog je odobren. Otvorite potvrdu dogovora kako biste pregledali odluku.",
+                    viewConfirmation: "Pogledajte potvrdu dogovora",
                     saved: "Vaša je odluka spremljena.",
                     saveError: "Odluku nije moguće spremiti. Pokušajte ponovno.",
                     copied: "Poveznica za pregled je kopirana!",
@@ -515,6 +531,8 @@
                     awaiting: "Propozimi juaj është në pritje të përgjigjes së anëtarit. Ndajeni lidhjen më poshtë.",
                     reviewPrompt: "Ju jeni përzgjedhur për shqyrtim. Merrni një vendim.",
                     completed: "Ky propozim tashmë është shqyrtuar.",
+                    approvedNotice: "Propozimi është miratuar. Hapni konfirmimin e marrëveshjes për të parë vendimin.",
+                    viewConfirmation: "Shihni konfirmimin e marrëveshjes",
                     saved: "Vendimi juaj u ruajt.",
                     saveError: "Vendimi nuk u ruajt. Provoni përsëri.",
                     copied: "Lidhja për shqyrtim u kopjua!",
@@ -573,6 +591,7 @@
         const rolesSummary = document.getElementById("rolesSummary");
         const qualitySummary = document.getElementById("qualitySummary");
         const shareBox = document.getElementById("shareBox");
+        const confirmationLink = document.getElementById("confirmationLink");
         const reviewLink = document.getElementById("reviewLink");
         const copyButton = document.getElementById("copyButton");
         const reviewButtons = document.getElementById("reviewButtons");
@@ -707,18 +726,30 @@
             const isReviewer =
                 activeProposal.teammate_id === currentUser.id;
 
-            shareBox.hidden = !isAuthor;
+            const isPending = activeProposal.status === "pending";
+            const isApproved = activeProposal.status === "approved";
+
+            shareBox.hidden = !(isAuthor && isPending);
+            confirmationLink.hidden = !isApproved;
+            if (isApproved) {
+                confirmationLink.href = "confirmation.html?teamId=" +
+                    encodeURIComponent(teamId) + "&proposalId=" +
+                    encodeURIComponent(activeProposal.id);
+            } else {
+                confirmationLink.removeAttribute("href");
+            }
 
             reviewButtons.hidden = !(
                 isReviewer &&
                 activeProposal.status === "pending"
             );
 
-            if (isAuthor) {
-                reviewLink.value = createReviewUrl(activeProposal.id);
-            }
+            reviewLink.value = isAuthor && isPending
+                ? createReviewUrl(activeProposal.id) : "";
 
-            if (activeProposal.status !== "pending") {
+            if (isApproved) {
+                showNotice("approvedNotice");
+            } else if (!isPending) {
                 showNotice("completed");
             } else if (isAuthor) {
                 showNotice("awaiting");
@@ -849,7 +880,9 @@
         });
 
         copyButton.addEventListener("click", async function() {
-            if (!activeProposal) {
+            if (!activeProposal || !currentUser ||
+                activeProposal.author_id !== currentUser.id ||
+                activeProposal.status !== "pending") {
                 return;
             }
 

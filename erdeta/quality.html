@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,6 +141,26 @@
                 margin: 15px auto;
             }
         }
+            .preference-progress {
+            margin: 20px 0 24px;
+            color: #263b63;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        .preference-progress-track {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+            margin-top: 8px;
+        }
+        .preference-progress-track span {
+            height: 8px;
+            border-radius: 5px;
+            background: #e4e9f2;
+        }
+        .preference-progress-track span.filled {
+            background: #3458a4;
+        }
     </style>
 </head>
 
@@ -162,6 +181,11 @@
                 <option value="hr">Hrvatski</option>
                 <option value="sq">Shqip</option>
             </select>
+        </div>
+
+        <div class="preference-progress">
+            <div id="preferenceStepLabel" data-i18n="progressStep">Step 5 of 5</div>
+            <div class="preference-progress-track" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
         </div>
 
         <h1 data-i18n="title">Quality Expectations</h1>
@@ -218,6 +242,7 @@
         const resources = {
             en: {
                 translation: {
+                progressStep: "Step 5 of 5",
                     title: "Quality Expectations",
                     question: "What is most important to you when it comes to the quality of your group project?",
                     instruction: "Select what matters most to you:",
@@ -241,6 +266,7 @@
 
             hr: {
                 translation: {
+                progressStep: "Korak 5 od 5",
                     title: "Očekivanja kvalitete",
                     question: "Što vam je najvažnije kada je riječ o kvaliteti grupnog projekta?",
                     instruction: "Odaberite što vam je najvažnije:",
@@ -264,6 +290,7 @@
 
             sq: {
                 translation: {
+                progressStep: "Hapi 5 nga 5",
                     title: "Pritshmëritë për cilësinë",
                     question: "Çfarë është më e rëndësishme për ju kur bëhet fjalë për cilësinë e projektit në grup?",
                     instruction: "Zgjidhni çfarë ka më shumë rëndësi për ju:",

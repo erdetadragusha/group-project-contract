@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -136,6 +135,26 @@
                 margin: 15px auto;
             }
         }
+            .preference-progress {
+            margin: 20px 0 24px;
+            color: #263b63;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        .preference-progress-track {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+            margin-top: 8px;
+        }
+        .preference-progress-track span {
+            height: 8px;
+            border-radius: 5px;
+            background: #e4e9f2;
+        }
+        .preference-progress-track span.filled {
+            background: #3458a4;
+        }
     </style>
 </head>
 
@@ -155,6 +174,11 @@
                 <option value="hr">Hrvatski</option>
                 <option value="sq">Shqip</option>
             </select>
+        </div>
+
+        <div class="preference-progress">
+            <div id="preferenceStepLabel" data-i18n="progressStep">Step 3 of 5</div>
+            <div class="preference-progress-track" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span></div>
         </div>
 
         <h1 data-i18n="title">Preferred Roles</h1>
@@ -216,6 +240,7 @@
         const resources = {
             en: {
                 translation: {
+                progressStep: "Step 3 of 5",
                     title: "Preferred Roles",
                     question: "Which roles would you like to have in your group project?",
                     instruction: "Select up to 3 roles:",
@@ -240,6 +265,7 @@
             },
             hr: {
                 translation: {
+                progressStep: "Korak 3 od 5",
                     title: "Željene uloge",
                     question: "Koje biste uloge željeli imati u grupnom projektu?",
                     instruction: "Odaberite najviše 3 uloge:",
@@ -264,6 +290,7 @@
             },
             sq: {
                 translation: {
+                progressStep: "Hapi 3 nga 5",
                     title: "Rolet e preferuara",
                     question: "Cilat role dëshironi të keni në projektin në grup?",
                     instruction: "Zgjidhni deri në 3 role:",
