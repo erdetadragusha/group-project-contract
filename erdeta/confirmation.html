@@ -349,6 +349,11 @@
             </div>
 
             <div class="actions">
+                <a id="contractButton" class="button"
+                   href="../andrej/overview.html" data-t="contractButton" hidden>
+                    Continue to Team Contract
+                </a>
+
                 <a id="reviewButton" class="button" href="review.html"
                    data-t="reviewButton">
                     Back to Review Proposal
@@ -395,6 +400,7 @@
                     reviewDateLabel: "Review Date",
                     reviewButton: "Back to Review Proposal",
                     preferencesButton: "Edit My Preferences",
+                    contractButton: "Continue to Team Contract",
                     notSelected: "Not selected",
                     notReviewed: "Not reviewed yet",
                     loading: "Loading proposal...",
@@ -485,6 +491,7 @@
                     reviewDateLabel: "Datum pregleda",
                     reviewButton: "Natrag na pregled prijedloga",
                     preferencesButton: "Uredi moje preferencije",
+                    contractButton: "Nastavi na timski ugovor",
                     notSelected: "Nije odabrano",
                     notReviewed: "Još nije pregledano",
                     loading: "Učitavanje prijedloga...",
@@ -575,6 +582,7 @@
                     reviewDateLabel: "Data e shqyrtimit",
                     reviewButton: "Kthehu te shqyrtimi",
                     preferencesButton: "Ndrysho preferencat e mia",
+                    contractButton: "Vazhdo te kontrata e ekipit",
                     notSelected: "Nuk është zgjedhur",
                     notReviewed: "Ende nuk është shqyrtuar",
                     loading: "Duke ngarkuar propozimin...",
@@ -654,6 +662,7 @@
 
         const backLink = document.getElementById("backLink");
         const reviewButton = document.getElementById("reviewButton");
+        const contractButton = document.getElementById("contractButton");
         const preferencesButton = document.getElementById("preferencesButton");
         const errorReviewLink = document.getElementById("errorReviewLink");
         const languageSelector = document.getElementById("languageSelector");
@@ -680,6 +689,8 @@
         errorReviewLink.href = reviewUrl;
 
         if (teamId) {
+            contractButton.href =
+                "../andrej/overview.html?teamId=" + encodeURIComponent(teamId);
             preferencesButton.href =
                 "communication.html?teamId=" + encodeURIComponent(teamId);
         }
@@ -793,6 +804,7 @@
             }
 
             const status = proposal.status;
+            contractButton.hidden = status !== "approved" || !teamId;
             const icon = document.getElementById("outcomeIcon");
             const badge = document.getElementById("statusBadge");
 
