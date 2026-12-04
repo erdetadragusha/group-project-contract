@@ -1,3 +1,4 @@
+@import url("../shared.css");
 /* Contract Management & Conflict Resolution (Andrej).
    Mobile first. Follows the look of mateo/style.css (Arial, dark buttons,
    white cards) and adds the parts these screens need.
@@ -854,4 +855,102 @@ body > .banner{
     .stats{
         grid-template-columns:1fr;
     }
+}
+/* H03 - Shared application design */
+
+:root {
+    --background: var(--app-background);
+    --surface: var(--app-surface);
+    --text: var(--app-text);
+    --muted: var(--app-muted);
+    --line: var(--app-border);
+    --focus: var(--app-primary);
+}
+
+body {
+    font-family: var(--app-font);
+    background: var(--app-background);
+    max-width: 500px;
+}
+
+h1, h2, h3 {
+    color: var(--app-heading);
+}
+
+h1 {
+    font-size: 25px;
+}
+
+.button {
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+    border-radius: var(--app-radius);
+    color: white;
+}
+
+.button:hover {
+    background: var(--app-heading);
+    border-color: var(--app-heading);
+}
+
+.button-secondary {
+    background: white;
+    color: var(--app-primary);
+}
+
+.button-secondary:hover {
+    background: #eef3ff;
+    color: var(--app-primary);
+}
+
+.button-danger {
+    background: white;
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.button-danger:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+.card {
+    border-radius: var(--app-radius);
+}
+
+.back-link {
+    color: var(--app-primary);
+}
+
+.topbar {
+    background: var(--app-surface);
+}
+
+.tabbar,
+.sticky-footer {
+    max-width: 500px;
+}
+
+.tab[aria-current="page"] {
+    color: var(--app-primary);
+    box-shadow: inset 0 4px 0 var(--app-primary);
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea,
+.choice {
+    border-radius: var(--app-radius);
+}
+
+.segmented button[aria-pressed="true"] {
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+    color: white;
+}
+
+.progress {
+    accent-color: var(--app-primary);
 }
