@@ -390,69 +390,13 @@ window.location.href =
     </script>
 <script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/dist/umd/i18next.min.js"></script>
 
+<script src="i18n.js"></script>
+
 <script>
-(function () {
+(async function () {
     if (!window.i18next) return;
 
-    const resources = {
-        en: {
-            translation: {
-                progressStep: "Step 2 of 5",
-                title: "Weekly Availability",
-                question: "When are you usually available to work on your group project?",
-                instruction: "Select your available times",
-                time: "Time",
-                days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-                fullDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                times: ["Morning", "Afternoon", "Evening"],
-                flexible: "I have a flexible schedule",
-                back: "Back",
-                next: "Next",
-                language: "Language",
-                selectError: "Please select a time or choose a flexible schedule.",
-                loadError: "Previous choices could not be loaded.",
-                saveError: "Could not save availability. Please try again."
-            }
-        },
-        hr: {
-            translation: {
-                progressStep: "Korak 2 od 5",
-                title: "Tjedna dostupnost",
-                question: "Kada ste obično dostupni za rad na grupnom projektu?",
-                instruction: "Odaberite termine kada ste dostupni",
-                time: "Vrijeme",
-                days: ["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"],
-                fullDays: ["Ponedjeljak", "Utorak", "Srijeda", "Četvrtak", "Petak", "Subota", "Nedjelja"],
-                times: ["Jutro", "Poslijepodne", "Večer"],
-                flexible: "Imam fleksibilan raspored",
-                back: "Natrag",
-                next: "Dalje",
-                language: "Jezik",
-                selectError: "Odaberite barem jedan termin ili fleksibilan raspored.",
-                loadError: "Prethodne odabire nije moguće učitati.",
-                saveError: "Dostupnost nije moguće spremiti. Pokušajte ponovno."
-            }
-        },
-        sq: {
-            translation: {
-                progressStep: "Hapi 2 nga 5",
-                title: "Disponueshmëria javore",
-                question: "Kur jeni zakonisht të lirë për të punuar në projektin në grup?",
-                instruction: "Zgjidhni oraret kur jeni të lirë",
-                time: "Koha",
-                days: ["Hën", "Mar", "Mër", "Enj", "Pre", "Sht", "Die"],
-                fullDays: ["E hënë", "E martë", "E mërkurë", "E enjte", "E premte", "E shtunë", "E diel"],
-                times: ["Mëngjes", "Pasdite", "Mbrëmje"],
-                flexible: "Kam një orar fleksibël",
-                back: "Kthehu",
-                next: "Vazhdo",
-                language: "Gjuha",
-                selectError: "Zgjidhni të paktën një orar ose orarin fleksibël.",
-                loadError: "Zgjedhjet e mëparshme nuk mund të ngarkohen.",
-                saveError: "Disponueshmëria nuk u ruajt. Provoni përsëri."
-            }
-        }
-    };
+   const resources = await loadPageTranslations("availability");
 
     const main = document.querySelector(".container");
     const heading = main.querySelector("h1");
