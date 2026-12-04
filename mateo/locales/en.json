@@ -91,6 +91,8 @@
         "removeButton":"Remove",
         "removeLabel":"Remove {{email}}",
         "openLink":"Open invitation",
+        "copyLink":"Copy invitation link",
+        "copyLabel":"Copy invitation link for {{email}}",
         "membersLink":"View team members",
         "navigation":"Team navigation",
         "statusRow":"{{email}} — {{status}}",
@@ -104,6 +106,7 @@
         "messages":{
             "loading":"Loading your team...",
             "saving":"Saving invitations...",
+            "linkCopied":"Link copied!",
             "ready":"Add email addresses, save invitations, then share their links. Emails are not sent automatically.",
             "saved":"Invitations saved. Copy the links for your teammates. No emails have been sent.",
             "added":"{{email}} added to the unsaved invitation list.",
@@ -111,6 +114,7 @@
         },
         "errors":{
             "missingTeam":"Open this page after saving a team and project.",
+            "copyLink":"Could not copy the link. Copy it manually from Open invitation.",
             "loginRequired":"Please log in before managing invitations.",
             "notOwner":"This team could not be loaded or you are not its owner.",
             "load":"Could not load invitations. Check your connection and reload.",
