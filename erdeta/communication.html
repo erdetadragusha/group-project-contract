@@ -98,6 +98,9 @@
             margin-top: 15px;
             color: #b42318;
         }
+        #teamRecovery { display: block; margin-top: 15px; padding: 14px; background: #3458a4; color: white; border-radius: 10px; text-align: center; text-decoration: none; font-weight: bold; }
+        #teamRecovery[hidden] { display: none; }
+        #teamRecovery:focus-visible { outline: 3px solid #e09b24; outline-offset: 3px; }
             .preference-progress {
             margin: 20px 0 24px;
             color: #263b63;
@@ -198,6 +201,7 @@
             <button type="submit">Next</button>
 
             <p id="message" role="status" aria-live="polite"></p>
+            <a id="teamRecovery" href="../mateo/my-teams.html" hidden>Return to My Teams</a>
 
         </form>
 
@@ -218,7 +222,9 @@
         const teamId = new URLSearchParams(window.location.search).get("teamId");
 
         if (!teamId) {
-            throw new Error("Missing team ID");
+            message.textContent = "No team selected. Please select a team before continuing.";
+            document.getElementById("teamRecovery").hidden = false;
+            return;
         }
 
         const { data: authData, error: authError } =
@@ -363,6 +369,8 @@ window.location.href =
                 other: "Other",
                 next: "Next",
                 language: "Language",
+                teamError: "No team selected. Please select a team before continuing.",
+                teamRecovery: "Return to My Teams",
                 selectError: "Please select at least one communication option.",
                 loadError: "Previous preferences could not be loaded.",
                 saveError: "Could not save your preferences. Please try again."
@@ -382,6 +390,8 @@ window.location.href =
                 other: "Ostalo",
                 next: "Dalje",
                 language: "Jezik",
+                teamError: "Nije odabran tim. Odaberite tim prije nastavka.",
+                teamRecovery: "Povratak na moje timove",
                 selectError: "Odaberite barem jednu mogućnost komunikacije.",
                 loadError: "Prethodne postavke nije moguće učitati.",
                 saveError: "Postavke nije moguće spremiti. Pokušajte ponovno."
@@ -401,6 +411,8 @@ window.location.href =
                 other: "Tjetër",
                 next: "Vazhdo",
                 language: "Gjuha",
+                teamError: "Nuk është zgjedhur asnjë ekip. Zgjidhni një ekip përpara se të vazhdoni.",
+                teamRecovery: "Kthehu te ekipet e mia",
                 selectError: "Ju lutemi zgjidhni të paktën një mënyrë komunikimi.",
                 loadError: "Preferencat e mëparshme nuk mund të ngarkohen.",
                 saveError: "Preferencat nuk u ruajtën. Provoni përsëri."
@@ -453,6 +465,7 @@ window.location.href =
     const choiceKeys = ["email", "chat", "discord", "whatsapp", "zoom", "other"];
 
     const errorKeys = {
+        "No team selected. Please select a team before continuing.": "teamError",
         "Please select at least one communication option.": "selectError",
         "Previous preferences could not be loaded.": "loadError",
         "Could not save your preferences. Please try again.": "saveError"
@@ -470,6 +483,7 @@ window.location.href =
         legend.textContent = i18next.t("instruction");
         nextButton.textContent = i18next.t("next");
         languageLabel.textContent = i18next.t("language");
+        document.getElementById("teamRecovery").textContent = i18next.t("teamRecovery");
 
         options.forEach(function (label, index) {
             const textNode = Array.from(label.childNodes).find(function (node) {
