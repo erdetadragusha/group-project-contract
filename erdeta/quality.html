@@ -237,81 +237,12 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <script src="../mateo/supabase-client.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/dist/umd/i18next.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/dist/umd/i18next.min.js"></script>
+<script src="i18n.js"></script>
 
-    <script>
-        const resources = {
-            en: {
-                translation: {
-                progressStep: "Step 5 of 5",
-                    title: "Quality Expectations",
-                    question: "What is most important to you when it comes to the quality of your group project?",
-                    instruction: "Select what matters most to you:",
-                    accuracy: "Accuracy",
-                    design: "Good design / usability",
-                    clean: "Clean work",
-                    documentation: "Detailed documentation",
-                    other: "Other",
-                    back: "Back",
-                    next: "Next",
-                    language: "Language",
-                    requiredError: "Please select at least one quality expectation.",
-                    loadError: "Previous quality preferences could not be loaded.",
-                    saveError: "Could not save your quality preferences. Please try again.",
-                    teamError: "Please open this page from your team.",
-                    loginError: "Please sign in through the team setup first.",
-                    loading: "Loading your quality preferences...",
-                    saving: "Saving your quality preferences..."
-                }
-            },
+<script type="module">
+    const resources = await loadPageTranslations("quality");
 
-            hr: {
-                translation: {
-                progressStep: "Korak 5 od 5",
-                    title: "Očekivanja kvalitete",
-                    question: "Što vam je najvažnije kada je riječ o kvaliteti grupnog projekta?",
-                    instruction: "Odaberite što vam je najvažnije:",
-                    accuracy: "Točnost",
-                    design: "Dobar dizajn / jednostavnost korištenja",
-                    clean: "Uredno obavljen posao",
-                    documentation: "Detaljna dokumentacija",
-                    other: "Ostalo",
-                    back: "Natrag",
-                    next: "Dalje",
-                    language: "Jezik",
-                    requiredError: "Odaberite barem jedno očekivanje kvalitete.",
-                    loadError: "Prethodne postavke kvalitete nije moguće učitati.",
-                    saveError: "Postavke kvalitete nije moguće spremiti. Pokušajte ponovno.",
-                    teamError: "Otvorite ovu stranicu iz svojeg tima.",
-                    loginError: "Najprije se prijavite putem postavljanja tima.",
-                    loading: "Učitavanje postavki kvalitete...",
-                    saving: "Spremanje postavki kvalitete..."
-                }
-            },
-
-            sq: {
-                translation: {
-                progressStep: "Hapi 5 nga 5",
-                    title: "Pritshmëritë për cilësinë",
-                    question: "Çfarë është më e rëndësishme për ju kur bëhet fjalë për cilësinë e projektit në grup?",
-                    instruction: "Zgjidhni çfarë ka më shumë rëndësi për ju:",
-                    accuracy: "Saktësia",
-                    design: "Dizajn i mirë / lehtësi në përdorim",
-                    clean: "Punë e rregullt",
-                    documentation: "Dokumentim i detajuar",
-                    other: "Tjetër",
-                    back: "Kthehu",
-                    next: "Vazhdo",
-                    language: "Gjuha",
-                    requiredError: "Ju lutemi zgjidhni të paktën një pritshmëri për cilësinë.",
-                    loadError: "Preferencat e mëparshme për cilësinë nuk mund të ngarkohen.",
-                    saveError: "Preferencat për cilësinë nuk u ruajtën. Provoni përsëri.",
-                    teamError: "Hapeni këtë faqe nga ekipi juaj.",
-                    loginError: "Ju lutemi hyni fillimisht përmes ekipit.",
-                    loading: "Duke ngarkuar preferencat për cilësinë...",
-                    saving: "Duke ruajtur preferencat për cilësinë..."
-                }
-            }
-        };
 
         const form = document.getElementById("qualityForm");
         const message = document.getElementById("message");

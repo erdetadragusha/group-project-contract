@@ -349,76 +349,13 @@ window.location.href =
 
     </script>
 <script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/dist/umd/i18next.min.js"></script>
+    <script src="i18n.js"></script>
 
 <script>
-(function () {
+(async function () {
     if (!window.i18next) return;
 
-    const resources = {
-        en: {
-            translation: {
-                progressStep: "Step 1 of 5",
-                title: "Communication Preferences",
-                question: "How do you prefer to communicate with your team?",
-                instruction: "Select your preferred options:",
-                email: "Email",
-                chat: "In-app Chat",
-                discord: "Discord",
-                whatsapp: "WhatsApp",
-                zoom: "Zoom / Meet",
-                other: "Other",
-                next: "Next",
-                language: "Language",
-                teamError: "No team selected. Please select a team before continuing.",
-                teamRecovery: "Return to My Teams",
-                selectError: "Please select at least one communication option.",
-                loadError: "Previous preferences could not be loaded.",
-                saveError: "Could not save your preferences. Please try again."
-            }
-        },
-        hr: {
-            translation: {
-                progressStep: "Korak 1 od 5",
-                title: "Komunikacijske postavke",
-                question: "Kako najradije komunicirate sa svojim timom?",
-                instruction: "Odaberite željene mogućnosti:",
-                email: "E-pošta",
-                chat: "Razgovor u aplikaciji",
-                discord: "Discord",
-                whatsapp: "WhatsApp",
-                zoom: "Zoom / Meet",
-                other: "Ostalo",
-                next: "Dalje",
-                language: "Jezik",
-                teamError: "Nije odabran tim. Odaberite tim prije nastavka.",
-                teamRecovery: "Povratak na moje timove",
-                selectError: "Odaberite barem jednu mogućnost komunikacije.",
-                loadError: "Prethodne postavke nije moguće učitati.",
-                saveError: "Postavke nije moguće spremiti. Pokušajte ponovno."
-            }
-        },
-        sq: {
-            translation: {
-                progressStep: "Hapi 1 nga 5",
-                title: "Preferencat e komunikimit",
-                question: "Si preferoni të komunikoni me ekipin tuaj?",
-                instruction: "Zgjidhni mënyrat që preferoni:",
-                email: "Email",
-                chat: "Bisedë në aplikacion",
-                discord: "Discord",
-                whatsapp: "WhatsApp",
-                zoom: "Zoom / Meet",
-                other: "Tjetër",
-                next: "Vazhdo",
-                language: "Gjuha",
-                teamError: "Nuk është zgjedhur asnjë ekip. Zgjidhni një ekip përpara se të vazhdoni.",
-                teamRecovery: "Kthehu te ekipet e mia",
-                selectError: "Ju lutemi zgjidhni të paktën një mënyrë komunikimi.",
-                loadError: "Preferencat e mëparshme nuk mund të ngarkohen.",
-                saveError: "Preferencat nuk u ruajtën. Provoni përsëri."
-            }
-        }
-    };
+    const resources = await loadPageTranslations("communication");
 
     const main = document.querySelector(".container");
     const heading = main.querySelector("h1");
