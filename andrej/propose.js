@@ -178,6 +178,7 @@
         });
 
         const form=h("form",{class:"form",novalidate:true},
+            app.onlyMemberBanner(context),
             h("fieldset",{class:"card"},
                 h("legend",{i18n:"propose.groupWhat"}),
                 section.wrapper,currentBox,title.wrapper

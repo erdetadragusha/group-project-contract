@@ -398,5 +398,9 @@
             "meetings": "Sastajemo se jednom tjedno na 30 minuta i unaprijed javljamo ako ne možemo doći.",
             "conflicts": "Probleme najprije prijavljujemo u ovoj aplikaciji; ako se ne riješe u tri dana, obraćamo se nastavniku."
         }
+    },
+    "onlyMember": {
+        "text": "Vi ste jedini član ovog tima, pa vaš glas sam odlučuje o svakoj promjeni i sukobu. Pozovite članove tima kako bi pravila dogovorio cijeli tim.",
+        "invite": "Pozovite članove tima"
     }
 }

@@ -382,5 +382,9 @@
             "meetings": "Takohemi një herë në javë për 30 minuta dhe njoftojmë paraprakisht nëse nuk mund të marrim pjesë.",
             "conflicts": "Problemet raportohen së pari në këtë aplikacion; nëse nuk zgjidhen brenda tri ditëve, i drejtohemi mësimdhënësit."
         }
+    },
+    "onlyMember": {
+        "text": "Ju jeni i vetmi anëtar i këtij ekipi, prandaj vota juaj vendos vetë për çdo ndryshim dhe konflikt. Ftoni shokët e ekipit që rregullat t'i miratojë i gjithë ekipi.",
+        "invite": "Ftoni shokët e ekipit"
     }
 }

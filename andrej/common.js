@@ -274,6 +274,19 @@
         );
     }
 
+    // UX-A03: in a one-member team every vote and resolution is decided by
+    // that one person, so say it and offer the way to invite teammates.
+    function onlyMemberBanner(context){
+        if(!context.members || context.members.length!==1){
+            return null;
+        }
+
+        return h("div",{class:"banner banner-warn",role:"note"},
+            h("p",{i18n:"onlyMember.text"}),
+            h("a",{href:"../mateo/invite-members.html?teamId="+encodeURIComponent(context.teamId),i18n:"onlyMember.invite"})
+        );
+    }
+
     // --- Formatting (always through Intl) -----------------------------------
 
     function isPlainDate(value){
@@ -782,6 +795,7 @@
         AppError:AppError,
         addDays:addDays,
         badge:badge,
+        onlyMemberBanner:onlyMemberBanner,
         confirmAction:confirmAction,
         daysUntil:daysUntil,
         emptyState:emptyState,

@@ -382,5 +382,9 @@
             "meetings": "We meet once a week for 30 minutes and announce in advance if we cannot join.",
             "conflicts": "Problems are first reported in this app; if they are not solved in three days, we ask the instructor."
         }
+    },
+    "onlyMember": {
+        "text": "You are the only member of this team, so your own vote decides every change and conflict. Invite your teammates so the rules are agreed by the whole team.",
+        "invite": "Invite teammates"
     }
 }
