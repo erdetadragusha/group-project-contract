@@ -122,7 +122,7 @@
         "yourVoteNeeded_one": "Your vote needed",
         "yourVoteNeeded_other": "{{count}} votes needed",
         "noPending": "No changes waiting for a vote.",
-        "noPendingHint": "Propose a change from the Changes tab if a rule no longer works.",
+        "noPendingHint": "Propose a change below if a rule no longer works.",
         "unresolvedConflicts_one": "Unresolved conflict ({{count}})",
         "unresolvedConflicts_other": "Unresolved conflicts ({{count}})",
         "noConflicts": "No open conflicts. Good teamwork!",

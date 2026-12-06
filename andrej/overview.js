@@ -248,7 +248,8 @@
                                     : "changes.notVotedYet"})
                             )
                         );
-                    }))
+                    })),
+                h("a",{class:"button button-secondary card-action",href:app.url("propose.html"),i18n:"changes.propose"})
             ),
 
             h("section",{class:"card","aria-labelledby":"conflicts-heading"},
@@ -265,7 +266,8 @@
                                 )
                             )
                         );
-                    }))
+                    })),
+                h("a",{class:"button button-secondary card-action",href:app.url("report.html"),i18n:"conflicts.report"})
             ),
 
             h("a",{class:"link-row",href:"../mateo/my-teams.html",i18n:"overview.myTeams"})
