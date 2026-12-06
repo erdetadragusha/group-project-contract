@@ -122,7 +122,7 @@
         "yourVoteNeeded_one": "Nevojitet vota juaj",
         "yourVoteNeeded_other": "Nevojiten {{count}} vota",
         "noPending": "Asnjë ndryshim nuk pret votim.",
-        "noPendingHint": "Nëse një rregull nuk funksionon më, propozoni një ndryshim te skeda Ndryshime.",
+        "noPendingHint": "Nëse një rregull nuk funksionon më, propozoni një ndryshim më poshtë.",
         "unresolvedConflicts_one": "Konflikt i pazgjidhur ({{count}})",
         "unresolvedConflicts_other": "Konflikte të pazgjidhura ({{count}})",
         "noConflicts": "Nuk ka konflikte të hapura. Punë e mirë në ekip!",

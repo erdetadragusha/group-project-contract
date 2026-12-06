@@ -775,6 +775,11 @@ textarea{
     }
 }
 
+/* UX-A02 – actions right on the overview cards */
+.card-action{
+    margin-top:12px;
+}
+
 .banner{
     margin:8px 0 16px;
     padding:12px 16px;

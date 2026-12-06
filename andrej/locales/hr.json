@@ -124,7 +124,7 @@
         "yourVoteNeeded_few": "Potrebna su {{count}} glasa",
         "yourVoteNeeded_other": "Potrebno je {{count}} glasova",
         "noPending": "Nijedna promjena ne čeka glasanje.",
-        "noPendingHint": "Ako neko pravilo više ne funkcionira, predložite promjenu u kartici Promjene.",
+        "noPendingHint": "Ako neko pravilo više ne funkcionira, predložite promjenu ispod.",
         "unresolvedConflicts_one": "Neriješeni sukob ({{count}})",
         "unresolvedConflicts_few": "Neriješeni sukobi ({{count}})",
         "unresolvedConflicts_other": "Neriješeni sukobi ({{count}})",
