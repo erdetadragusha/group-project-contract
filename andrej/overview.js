@@ -198,6 +198,7 @@
         });
 
         app.fill(content,
+            app.onlyMemberBanner(context),
             h("section",{class:"card","aria-labelledby":"status-heading"},
                 h("div",{class:"row-between"},
                     h("h2",{id:"status-heading",class:"eyebrow",i18n:"overview.contractStatus"}),
