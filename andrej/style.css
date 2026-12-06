@@ -954,3 +954,42 @@ textarea,
 .progress {
     accent-color: var(--app-primary);
 }
+
+/* UX-A01 – The bottom navigation was easy to miss (UT P1 13:43–14:06):
+   the tabs now look like buttons, with a clear frame and a filled current tab. */
+.tabbar{
+    gap:6px;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+    border-block-start:2px solid var(--app-primary);
+    box-shadow:0 -6px 18px rgba(38,59,99,0.18);
+}
+
+.tab{
+    min-height:52px;
+    border:2px solid var(--app-primary);
+    border-radius:var(--app-radius);
+    background:#eef3ff;
+    color:var(--app-primary);
+    font-size:1rem;
+}
+
+.tab:hover{
+    background:#dfe8fb;
+}
+
+.tab[aria-current="page"]{
+    background:var(--app-primary);
+    color:white;
+    text-decoration:none;
+    box-shadow:none;
+}
+
+.sticky-footer{
+    inset-block-end:72px;
+}
+
+@media (max-width:352px){
+    .tabbar{
+        box-shadow:none;
+    }
+}
